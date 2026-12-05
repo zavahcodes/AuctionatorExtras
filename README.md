@@ -9,6 +9,17 @@ A small companion addon for **Auctionator** with extra features and tweaks.
 - **Sold per day**: a "Sold/day" line on item tooltips with TSM's region average of units sold per day (Region Avg Daily Sold). TSM Desktop data has no per-realm sales, so this is an average over recent days for the whole region, not the last 24 hours of your realm. Only shown when TSM Desktop data exists for the item.
 - **Tooltip spacing**: a small gap (size adjustable) above and below the price lines (Vendor, Auction, ..., Disenchant) so they stand apart from the rest of the tooltip.
 - **TSM prices**: imports TSM Desktop's AuctionDB prices (Market Value by default; Min Buyout, Recent, Historical or Region Market Value selectable) into Auctionator's price database, so every Auctionator price comes from TSM. Runs on login/reload when TSM has newer data, and on demand with `/aucx import`, the options button, or Auctionator's scan button (which becomes "Import TSM"). Auctionator's own AH scanning (full scan, autoscan and saving prices while browsing) is turned off while this is on. TradeSkillMaster does **not** need to be enabled: it only needs the TSM Desktop app and the `TradeSkillMaster_AppHelper` folder installed (enabled or not). The addon's `.toc` loads `../TradeSkillMaster_AppHelper/AppData.lua` directly and decodes it itself, so no link or copy is needed. TSM is optional: if there is no TSM data for the character (AppHelper not installed, or no data for that realm), this feature stays out of the way and Auctionator scans and saves prices as usual.
+- **Craft profit**: `/aucx crafts` (or the options button) opens a window that ranks professions and crafts by profit, from TSM Desktop prices. It has three tabs:
+  - **Professions**: estimated gold/day of each profession's 10 best no-cooldown recipes.
+  - **Cooldowns**: gold/day of cooldown crafts (transmutes, Mooncloth, Salt Shaker…), with cooldowns read from the client. Transmutes that share one timer are marked.
+  - **Recipes**: every priced recipe, with profession, min sold/day and name filters, and sortable columns.
+
+  How it's calculated:
+  - Cost is each reagent at the cheaper of NPC vendor and AH.
+  - Sale is the realm market value minus the 5% AH cut.
+  - Gold/day assumes you capture a share of the region's daily sales (adjustable in the options).
+
+  Recipe data comes from the **ForeverRecipes** addon's data files. The `.toc` loads them by relative path, like TSM's AppData. ForeverRecipes must be installed but doesn't need to be enabled, and only a compact copy of its data is kept in memory.
 
 Every feature can be toggled on or off on its own.
 
