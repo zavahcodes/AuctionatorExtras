@@ -17,6 +17,7 @@ Data/DisenchantTable.lua
 # Modules
 Modules/HideSellPrice.lua
 Modules/DisenchantValue.lua
+Modules/SoldPerDay.lua
 Modules/TooltipSpacing.lua
 Modules/TSMPrices.lua
 # TSM Desktop data, loaded straight from the AppHelper addon folder (feeds ns.LoadData)

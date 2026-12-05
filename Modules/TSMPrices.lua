@@ -188,6 +188,35 @@ local function SelectedPrices()
     return prices, info.region and regionTime or realmTime
 end
 
+-- Region average units sold per day (TSM's DBRegionSoldPerDay), or nil. TSM
+-- stores it multiplied by 1000.
+function ns.TSMSoldPerDay(itemID)
+    if not loggedIn or not itemID then return nil end
+    local _, regionFields = Decoded()
+    local sold = regionFields.regionSoldPerDay
+    local raw = sold and sold[itemID]
+    return raw and raw > 0 and raw / 1000 or nil
+end
+
+-- Raw TSM value of one AppData field for an item ("marketValue", "minBuyout",
+-- "numAuctions", "regionMarketValue", "regionSoldPerDay", ...), or nil. Realm
+-- fields are checked first, then region fields. Values are as TSM stores them
+-- (copper; regionSoldPerDay / regionSalePercent are x1000).
+function ns.TSMValue(field, itemID)
+    if not loggedIn or not itemID then return nil end
+    local realmFields, regionFields = Decoded()
+    local values = realmFields[field] or regionFields[field]
+    return values and values[itemID] or nil
+end
+
+-- True when TSM data for this realm was found; also returns the realm and
+-- region download times.
+function ns.TSMDataInfo()
+    if not loggedIn then return false, 0, 0 end
+    local realmFields, _, realmTime, regionTime = Decoded()
+    return next(realmFields) ~= nil, realmTime, regionTime
+end
+
 -------------------------------------------------------------------------------
 --  Import
 -------------------------------------------------------------------------------
